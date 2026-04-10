@@ -49,25 +49,31 @@
 </head>
 <body>
     <nav class="navbar navbar-expand-lg sticky-top py-2">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
-                <img src="{{ asset('img/logouin.png') }}" alt="Logo"> 
-                <div class="d-flex flex-column">
-                    <span class="text-dark">Universitas Islam Negeri</span>
-                    <span class="text-success small" style="margin-top: -5px;">Bukittinggi</span>
-                </div>
-            </a>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto gap-2 align-items-center">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('profil') }}">Profil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('akademik') }}">Akademik</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('fasilitas') }}">Fasilitas</a></li>
-                    <li class="nav-item"><a class="nav-link btn-kontak ms-lg-3" href="{{ route('kontak') }}">Kontak</a></li>
-                </ul>
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+            <img src="{{ asset('img/logouin.png') }}" alt="Logo"> 
+            <div class="d-flex flex-column d-none d-sm-flex"> {{-- d-none d-sm-flex biar teks nggak numpuk di HP sangat kecil --}}
+                <span class="text-dark" style="font-size: 0.9rem;">Universitas Islam Negeri</span>
+                <span class="text-success small" style="margin-top: -5px;">Bukittinggi</span>
             </div>
+            <span class="text-dark d-sm-none fs-6">UIN Bukittinggi</span> {{-- Teks singkat khusus HP kecil --}}
+        </a>
+        
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-2 align-items-center py-3 py-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('profil') }}">Profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('akademik') }}">Akademik</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('fasilitas') }}">Fasilitas</a></li>
+                <li class="nav-item"><a class="nav-link btn-kontak ms-lg-3 w-100 text-center" href="{{ route('kontak') }}">Kontak</a></li>
+            </ul>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <div class="container mt-5">
         @yield('isi_konten')
